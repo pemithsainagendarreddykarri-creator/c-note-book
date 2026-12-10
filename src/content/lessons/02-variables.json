@@ -1,0 +1,136 @@
+{
+  "id": "variables",
+  "number": "02",
+  "title": "Variables",
+  "fullTitle": "Variables & Core Data Types",
+  "status": "complete",
+  "summary": "Store integers, decimals, and single characters in named memory boxes using int, float, double, and char.",
+  "concepts": [
+    {
+      "heading": "Declaring Before Using",
+      "body": "A variable is a labeled box in memory. In C, you must tell the compiler what kind of value the box holds before using it: int for whole numbers (like 42 or -7), float or double for decimals (like 3.14), and char for a single character inside single quotes (like 'A')."
+    },
+    {
+      "heading": "Always Initialize Local Variables",
+      "body": "Writing int count; reserves space in memory, but C does not erase whatever random bits were left there earlier. Giving variables an initial value such as int count = 0; prevents unpredictable garbage output."
+    }
+  ],
+  "marginNotes": [
+    {
+      "label": "Memory Note",
+      "text": "Single quotes ('A') hold one char. Double quotes (\"A\") create a text string."
+    },
+    {
+      "label": "Naming Rule",
+      "text": "Variable names can use letters, digits, and _, but cannot start with a digit (total_1 is valid; 1_total is not)."
+    }
+  ],
+  "examples": [
+    {
+      "id": "var-ex-1",
+      "figure": "Fig. 2.1",
+      "title": "Declaring & Printing int, float, and char",
+      "description": "Use %d for int, %.2f for a 2-decimal float, and %c for char.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 18;\n    float gpa = 8.75f;\n    char grade = 'A';\n\n    printf(\"Age: %d\\n\", age);\n    printf(\"GPA: %.2f\\n\", gpa);\n    printf(\"Grade: %c\\n\", grade);\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Age: 18\nGPA: 8.75\nGrade: A"
+    },
+    {
+      "id": "var-ex-2",
+      "figure": "Fig. 2.2",
+      "title": "Updating Variables",
+      "description": "Variables can be reassigned new values as the program runs.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int score = 10;\n    printf(\"Start: %d\\n\", score);\n\n    score = score + 15;\n    printf(\"After bonus: %d\\n\", score);\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Start: 10\nAfter bonus: 25"
+    },
+    {
+      "id": "var-ex-3",
+      "figure": "Fig. 2.3",
+      "title": "Constants with const",
+      "description": "Prefix a variable with const when its value should never change.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    const double PI = 3.14159;\n    double radius = 2.0;\n    double area = PI * radius * radius;\n\n    printf(\"Area = %.2f\\n\", area);\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Area = 12.57"
+    }
+  ],
+  "commonMistake": {
+    "title": "Using an Uninitialized or Undeclared Variable",
+    "note": "Reading a variable before giving it a starting value triggers a compiler warning about uninitialized use, and misspelling a variable causes an undeclared error. Try running this broken snippet and fix total so it starts at 0.",
+    "brokenCode": "#include <stdio.h>\n\nint main(void) {\n    int total;\n    total = total + 5;\n    printf(\"Total: %d\\n\", total);\n    return 0;\n}",
+    "stdin": "",
+    "hint": "Change line 4 from `int total;` to `int total = 0;`."
+  },
+  "practiceQuestions": [
+    {
+      "id": "var-pq-1",
+      "label": "Exercise 2.1",
+      "title": "Rectangle Perimeter",
+      "prompt": "Declare two int variables length = 8 and width = 5, compute perimeter = 2 * (length + width), and print it.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int length = 8;\n    int width = 5;\n    // Compute and print perimeter\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Perimeter = 26",
+      "hint": "Declare `int perimeter = 2 * (length + width);` and print with `%d`."
+    },
+    {
+      "id": "var-pq-2",
+      "label": "Exercise 2.2",
+      "title": "Temperature Conversion",
+      "prompt": "Store celsius = 25.0 in a double, compute fahrenheit = (celsius * 9.0 / 5.0) + 32.0, and print to 1 decimal place.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    double celsius = 25.0;\n    // Compute fahrenheit and print with %.1f\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "77.0 F",
+      "hint": "Use `printf(\"%.1f F\\n\", fahrenheit);`."
+    },
+    {
+      "id": "var-pq-3",
+      "label": "Exercise 2.3",
+      "title": "Swap Two Numbers",
+      "prompt": "Swap the values of a = 10 and b = 20 using a temporary variable temp, then print a and b.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int a = 10, b = 20;\n    // Swap a and b using temp\n    printf(\"a=%d b=%d\\n\", a, b);\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "a=20 b=10",
+      "hint": "Write `int temp = a; a = b; b = temp;`."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "var-q-1",
+      "question": "Which data type is best for storing a whole number like 42?",
+      "options": ["char", "float", "int", "double"],
+      "answerIndex": 2,
+      "explanation": "`int` stores signed whole numbers without decimal points."
+    },
+    {
+      "id": "var-q-2",
+      "question": "Which variable name is INVALID in C?",
+      "options": ["total_marks", "_count", "student2", "2nd_score"],
+      "answerIndex": 3,
+      "explanation": "C variable names cannot start with a digit; `2nd_score` causes a syntax error."
+    },
+    {
+      "id": "var-q-3",
+      "question": "What happens if you declare `int x;` inside main() without assigning a value and immediately print it?",
+      "options": [
+        "C automatically sets x to 0",
+        "It holds an unpredictable garbage value",
+        "C sets x to -1",
+        "The program waits for keyboard input"
+      ],
+      "answerIndex": 1,
+      "explanation": "Local variables in C are not zero-initialized automatically and hold leftover memory bits."
+    },
+    {
+      "id": "var-q-4",
+      "question": "How should a single character variable be written in C?",
+      "options": [
+        "char letter = \"A\";",
+        "char letter = 'A';",
+        "int letter = \"A\";",
+        "string letter = 'A';"
+      ],
+      "answerIndex": 1,
+      "explanation": "Single quotes `'A'` denote a `char` literal, whereas double quotes `\"A\"` create a string."
+    }
+  ]
+}

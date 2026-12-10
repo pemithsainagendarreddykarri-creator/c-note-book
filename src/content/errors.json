@@ -1,0 +1,124 @@
+[
+  {
+    "id": "array-out-of-bounds",
+    "title": "Array Index Out of Bounds",
+    "patterns": [
+      "array subscript .* (?:above|below|outside) array bounds",
+      "outside array bounds",
+      "\\[[0-9]+\\].*used uninitialized",
+      "index .* out of bounds"
+    ],
+    "explanation": "Your code is trying to read or write an array slot that does not exist. In C, an array of size N only has valid indexes from 0 up to N - 1.",
+    "likelyCause": "Using 1-based indexing (like arr[N] instead of arr[N - 1]) or letting a loop counter go one step too far (i <= N instead of i < N).",
+    "fix": "Check your array size and loop condition. For `int a[5]`, valid slots are `a[0]` through `a[4]`, so loop with `i < 5`."
+  },
+  {
+    "id": "unmatched-braces",
+    "title": "Unmatched Curly Braces { }",
+    "patterns": [
+      "expected declaration or statement at end of input",
+      "expected '\\}'",
+      "expected .\\}.",
+      "extraneous closing brace"
+    ],
+    "explanation": "You have an opening `{` without a matching closing `}`, or an extra `}` somewhere in your file. When braces do not pair up, the compiler reaches the end of the file still looking for the end of a block.",
+    "likelyCause": "Forgetting the closing `}` at the end of `main()`, an `if` block, or a `for`/`while` loop, or accidentally deleting one while editing.",
+    "fix": "Count `{` and `}` from top to bottom (or click next to a `{` in the editor to see its highlighted partner) and add or remove the missing brace."
+  },
+  {
+    "id": "missing-semicolon",
+    "title": "Missing Semicolon (;)",
+    "patterns": [
+      "expected [‘'\"]?;[’'\"]? before",
+      "expected [‘'\"]?,[’'\"]? or [‘'\"]?;[’'\"]? before",
+      "expected [‘'\"]?;[’'\"]? at end of declaration"
+    ],
+    "explanation": "Every statement and variable declaration in C must end with a semicolon `;`. Because GCC notices the mistake only when the next line starts, the error often points to the line right after the missing semicolon.",
+    "likelyCause": "Forgetting `;` at the end of a `printf(...)`, `scanf(...)`, variable declaration, or `return 0;` line.",
+    "fix": "Look at the highlighted line AND the line right above it, then add `;` at the end of the statement."
+  },
+  {
+    "id": "undeclared-variable",
+    "title": "Undeclared Variable",
+    "patterns": [
+      "undeclared \\(first use",
+      "was not declared",
+      "use of undeclared identifier"
+    ],
+    "explanation": "You used a variable name that the compiler has never seen before in this function. In C, every variable must be declared with its type (like `int` or `float`) before you use it.",
+    "likelyCause": "A typo in the variable name (C is case-sensitive: `sum` and `Sum` are different), or forgetting to write `int x;` before `x = 5;`.",
+    "fix": "Declare the variable at the top of its block (for example, `int count = 0;`) or fix the spelling to match your declaration."
+  },
+  {
+    "id": "wrong-format-specifier",
+    "title": "Wrong Format Specifier in printf / scanf",
+    "patterns": [
+      "format [‘'\"]%.*?[’'\"]? expects argument of type",
+      "too many arguments for format",
+      "too few arguments for format",
+      "more '%' conversions than data arguments"
+    ],
+    "explanation": "The `%` placeholder inside `printf` or `scanf` does not match the data type of the variable you passed (or the number of `%` placeholders does not match the number of variables). Using `%s` for an `int` can even crash the program!",
+    "likelyCause": "Using `%d` for a `float`, `%s` for an `int`, or forgetting `&` before a variable in `scanf(\"%d\", &x)`.",
+    "fix": "Match each type: `%d` for `int`, `%f` for `float`, `%lf` for `double` in `scanf`, `%c` for `char`, and `%s` for `char[]` strings."
+  },
+  {
+    "id": "missing-return",
+    "title": "Missing Return Statement",
+    "patterns": [
+      "control reaches end of non-void function",
+      "return.*with no value"
+    ],
+    "explanation": "A function declared to return a value (such as `int main(void)` or `int add(...)`) reached its closing `}` without returning a value.",
+    "likelyCause": "Forgetting `return 0;` at the end of `main`, or forgetting `return result;` inside one branch of an `if / else` in a helper function.",
+    "fix": "Add a `return` statement that returns a value matching the function's return type (for example, `return 0;` in `main`)."
+  },
+  {
+    "id": "missing-header",
+    "title": "Missing Header File (#include)",
+    "patterns": [
+      "implicit declaration of function",
+      "include [‘'\"]<.*?>[’'\"]",
+      "unknown type name",
+      "no such file or directory"
+    ],
+    "explanation": "You called a library function (like `printf`, `scanf`, `strlen`, or `sqrt`) without including the header file that tells the compiler what that function looks like.",
+    "likelyCause": "Missing `#include <stdio.h>` for `printf`/`scanf`, `#include <string.h>` for `strlen`/`strcpy`, `#include <math.h>` for `sqrt`, or misspelling the header name.",
+    "fix": "Add the required `#include <...>` line at the very top of your program (for example, `#include <stdio.h>`)."
+  },
+  {
+    "id": "uninitialized-variable",
+    "title": "Uninitialized Variable",
+    "patterns": [
+      "is used uninitialized",
+      "may be used uninitialized"
+    ],
+    "explanation": "You are reading a variable before giving it a starting value. Unlike some languages, C does not automatically set local variables to 0—they hold unpredictable garbage values from memory.",
+    "likelyCause": "Writing `int sum; sum = sum + 5;` instead of `int sum = 0;`, or forgetting to assign a value in every branch before using the variable.",
+    "fix": "Always initialize local variables when you declare them, such as `int count = 0;` or `float total = 0.0f;`."
+  },
+  {
+    "id": "segmentation-fault",
+    "title": "Segmentation Fault (Invalid Memory Access)",
+    "patterns": [
+      "segmentation fault",
+      "sigsegv",
+      "invalid memory reference"
+    ],
+    "explanation": "Your program compiled, but crashed while running because it tried to read or write memory that does not belong to it.",
+    "likelyCause": "Forgetting `&` in `scanf(\"%d\", x)` instead of `scanf(\"%d\", &x)`, dereferencing a `NULL`/uninitialized pointer, or writing past the end of an array.",
+    "fix": "Check every `scanf` for `&`, ensure pointers point to valid variables before using `*p`, and double-check array index bounds."
+  },
+  {
+    "id": "infinite-loop",
+    "title": "Infinite Loop (Time Limit Exceeded)",
+    "patterns": [
+      "time limit exceeded",
+      "infinite loop",
+      "exceeding the .* cpu limit"
+    ],
+    "explanation": "Your program kept running until the sandbox stopped it after 2 seconds of CPU time. This almost always means a loop never reached its stopping condition.",
+    "likelyCause": "A `while (1)` without a `break`, forgetting to update the loop variable (`i++`), writing `while (i = 5)` instead of `i == 5`, or placing a semicolon right after `while (cond);`.",
+    "fix": "Verify that your loop counter changes on every iteration and that the loop condition eventually becomes false."
+  }
+]

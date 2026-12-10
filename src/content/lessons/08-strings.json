@@ -1,0 +1,92 @@
+{
+  "id": "strings",
+  "number": "08",
+  "title": "Strings",
+  "fullTitle": "Strings as Null-Terminated char Arrays",
+  "status": "stub",
+  "summary": "Lesson outline: character arrays ending with '\\0', printing with %s, and <string.h> helpers like strlen.",
+  "concepts": [
+    {
+      "heading": "Draft Outline — Strings in C",
+      "body": "C does not have a built-in string keyword. Instead, a string is a char array ending with the null character '\\0'. Always include <string.h> when calling strlen or strcpy. Full chapter notes coming soon."
+    }
+  ],
+  "marginNotes": [
+    {
+      "label": "Null Terminator",
+      "text": "Remember room for '\\0': storing \"hello\" (5 letters) needs at least char s[6]."
+    }
+  ],
+  "examples": [
+    {
+      "id": "str-ex-1",
+      "figure": "Fig. 8.1",
+      "title": "Printing a String and Its Length",
+      "description": "Use %s for printing and strlen() from <string.h>.",
+      "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char name[] = \"C Lab\";\n    printf(\"Text: %s (length %zu)\\n\", name, strlen(name));\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Text: C Lab (length 5)"
+    },
+    {
+      "id": "str-ex-2",
+      "figure": "Fig. 8.2",
+      "title": "Reading a Word with scanf",
+      "description": "Note that scanf(\"%19s\", word) skips & because an array decays to an address.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char word[20];\n    scanf(\"%19s\", word);\n    printf(\"Hello, %s!\\n\", word);\n    return 0;\n}",
+      "stdin": "Ada",
+      "expectedOutput": "Hello, Ada!"
+    }
+  ],
+  "commonMistake": {
+    "title": "Forgetting #include <string.h>",
+    "note": "Calling `strlen` without `<string.h>` triggers an implicit declaration warning. Add `#include <string.h>` at the top.",
+    "brokenCode": "#include <stdio.h>\n\nint main(void) {\n    char lang[] = \"C99\";\n    printf(\"Length: %zu\\n\", strlen(lang));\n    return 0;\n}",
+    "stdin": "",
+    "hint": "Add `#include <string.h>` right below `#include <stdio.h>`."
+  },
+  "practiceQuestions": [
+    {
+      "id": "str-pq-1",
+      "label": "Exercise 8.1",
+      "title": "Compare Two Words with strcmp",
+      "prompt": "Include <string.h> and check if word equals \"C\" using strcmp(word, \"C\") == 0.",
+      "starterCode": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char word[20];\n    scanf(\"%19s\", word);\n    // Print Match if strcmp(word, \"C\") == 0\n    return 0;\n}",
+      "stdin": "C",
+      "expectedOutput": "Match!",
+      "hint": "In C, use `strcmp(a, b) == 0` instead of `a == b` to compare string contents."
+    },
+    {
+      "id": "str-pq-2",
+      "label": "Exercise 8.2",
+      "title": "Count Vowels in a Word",
+      "prompt": "Loop over `char s[] = \"notebook\";` until `s[i] != '\\0'` and count how many letters are vowels.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    char s[] = \"notebook\";\n    int vowels = 0;\n    // Loop while s[i] != '\\0'\n    printf(\"Vowels = %d\\n\", vowels);\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Vowels = 4",
+      "hint": "Check `s[i] == 'a' || s[i] == 'e' || s[i] == 'i' || s[i] == 'o' || s[i] == 'u'`."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "str-q-1",
+      "question": "Which character marks the end of every C string?",
+      "options": ["'\\n'", "'\\0'", "' '", "'EOF'"],
+      "answerIndex": 1,
+      "explanation": "The null character `'\\0'` signals where the string ends in memory."
+    },
+    {
+      "id": "str-q-2",
+      "question": "What is the minimum `char` array size needed to store `\"hello\"`?",
+      "options": ["4", "5", "6", "7"],
+      "answerIndex": 2,
+      "explanation": "5 bytes for `'h','e','l','l','o'` plus 1 extra byte for the `'\\0'` terminator = 6."
+    },
+    {
+      "id": "str-q-3",
+      "question": "Which header provides `strlen` and `strcmp`?",
+      "options": ["<stdio.h>", "<math.h>", "<string.h>", "<stdlib.h>"],
+      "answerIndex": 2,
+      "explanation": "String utility functions like `strlen`, `strcpy`, and `strcmp` are declared in `<string.h>`."
+    }
+  ]
+}

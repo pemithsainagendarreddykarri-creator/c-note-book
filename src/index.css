@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-paper: #f4efe6;
+  --bg-paper-alt: #ebe4d6;
+  --text-ink: #1a1a1a;
+  --text-muted: #544e44;
+  --accent-vermilion: #d9432b;
+  --code-bg: #1a1a1a;
+  --code-fg: #f4efe6;
+  --border-rule: rgba(26, 26, 26, 0.2);
+  --grid-line: rgba(26, 26, 26, 0.055);
+  --shadow-ink: #1a1a1a;
+  --red-pen-bg: rgba(217, 67, 43, 0.08);
+}
+
+[data-theme='night'] {
+  --bg-paper: #171614;
+  --bg-paper-alt: #211f1c;
+  --text-ink: #efe9dc;
+  --text-muted: #b8b0a0;
+  --accent-vermilion: #e85d47;
+  --code-bg: #0f0e0d;
+  --code-fg: #f4efe6;
+  --border-rule: rgba(239, 233, 220, 0.2);
+  --grid-line: rgba(239, 233, 220, 0.045);
+  --shadow-ink: #070706;
+  --red-pen-bg: rgba(232, 93, 71, 0.14);
+}
+
+html,
+body {
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Engineer's graph-paper background */
+.notebook-paper {
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Clipped-corner notebook frame */
+.notebook-card {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--text-ink);
+  box-shadow: 3px 3px 0px 0px var(--shadow-ink);
+}
+
+.notebook-btn {
+  border: 1px solid var(--text-ink);
+  box-shadow: 2px 2px 0px 0px var(--shadow-ink);
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.notebook-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px 0px var(--shadow-ink);
+}
+
+.notebook-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px 0px var(--shadow-ink);
+}
+
+.notebook-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Teacher's red-pen underline inside Monaco Editor */
+.monaco-red-pen-line {
+  background-color: rgba(217, 67, 43, 0.14);
+  border-left: 3px solid #d9432b;
+}
+
+.monaco-red-pen-squiggle {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #d9432b;
+  text-decoration-thickness: 1.5px;
+}
+
+.monaco-red-pen-glyph {
+  background-color: #d9432b;
+  border-radius: 50%;
+  margin-left: 5px;
+  width: 8px !important;
+  height: 8px !important;
+  margin-top: 6px;
+}
+
+@keyframes write-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-write-rule {
+  transform-origin: left center;
+  animation: write-rule 280ms ease-out forwards;
+}
+
+@keyframes page-turn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-turn {
+  animation: page-turn 220ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-write-rule,
+  .animate-page-turn {
+    animation: none;
+  }
+  .notebook-btn {
+    transition: none;
+  }
+}

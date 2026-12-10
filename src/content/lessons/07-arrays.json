@@ -1,0 +1,102 @@
+{
+  "id": "arrays",
+  "number": "07",
+  "title": "Arrays",
+  "fullTitle": "1D Arrays & Zero-Based Indexing",
+  "status": "stub",
+  "summary": "Lesson outline: storing lists of same-type values and looping safely from index 0 to N - 1.",
+  "concepts": [
+    {
+      "heading": "Draft Outline — Fixed-Size Arrays",
+      "body": "An array stores multiple elements of the same type side-by-side in memory: int scores[4] = {80, 90, 85, 95};. The first item is scores[0] and the last item is scores[3]. Reading or writing scores[4] goes out of bounds. Full chapter notes coming soon."
+    }
+  ],
+  "marginNotes": [
+    {
+      "label": "Index Bounds",
+      "text": "An array of length N uses indexes 0 .. N-1. Never access index N!"
+    }
+  ],
+  "examples": [
+    {
+      "id": "arr-ex-1",
+      "figure": "Fig. 7.1",
+      "title": "Iterating Over an Array",
+      "description": "Print every element using i < 4.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int scores[4] = {10, 20, 30, 40};\n    for (int i = 0; i < 4; i++) {\n        printf(\"scores[%d] = %d\\n\", i, scores[i]);\n    }\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "scores[0] = 10\nscores[1] = 20\nscores[2] = 30\nscores[3] = 40"
+    },
+    {
+      "id": "arr-ex-2",
+      "figure": "Fig. 7.2",
+      "title": "Computing Array Sum",
+      "description": "Accumulate elements inside a for loop.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int nums[3] = {5, 10, 15};\n    int sum = 0;\n    for (int i = 0; i < 3; i++) {\n        sum += nums[i];\n    }\n    printf(\"Sum = %d\\n\", sum);\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Sum = 30"
+    }
+  ],
+  "commonMistake": {
+    "title": "Reading Past the End of an Array",
+    "note": "Trying to print `a[5]` on a 3-element array goes out of bounds. Change the index to a valid slot (0, 1, or 2).",
+    "brokenCode": "#include <stdio.h>\n\nint main(void) {\n    int a[3] = {4, 8, 12};\n    printf(\"Last item: %d\\n\", a[5]);\n    return 0;\n}",
+    "stdin": "",
+    "hint": "Replace `a[5]` with `a[2]` (the third and last item)."
+  },
+  "practiceQuestions": [
+    {
+      "id": "arr-pq-1",
+      "label": "Exercise 7.1",
+      "title": "Find the Maximum Element",
+      "prompt": "Find and print the largest number in `int nums[5] = {14, 9, 42, 7, 25};`.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int nums[5] = {14, 9, 42, 7, 25};\n    int max = nums[0];\n    // Loop from i = 1 to 4 and update max\n    printf(\"Max = %d\\n\", max);\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Max = 42",
+      "hint": "Inside `for (int i = 1; i < 5; i++)`, check `if (nums[i] > max) max = nums[i];`."
+    },
+    {
+      "id": "arr-pq-2",
+      "label": "Exercise 7.2",
+      "title": "Print Array in Reverse",
+      "prompt": "Print the elements of `int a[4] = {1, 2, 3, 4};` from index 3 down to 0.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int a[4] = {1, 2, 3, 4};\n    // Loop i from 3 down to 0\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "4 3 2 1",
+      "hint": "Use `for (int i = 3; i >= 0; i--)`."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "arr-q-1",
+      "question": "What are the valid indexes for `int arr[6];` in C?",
+      "options": ["1 through 6", "0 through 6", "0 through 5", "1 through 5"],
+      "answerIndex": 2,
+      "explanation": "C arrays are zero-indexed, so an array of size 6 has elements `arr[0]` to `arr[5]`."
+    },
+    {
+      "id": "arr-q-2",
+      "question": "Why is `for (int i = 0; i <= 4; i++)` dangerous on `int a[4];`?",
+      "options": [
+        "It skips `a[0]`",
+        "On the final step `i == 4`, it accesses `a[4]` which is out of bounds",
+        "Arrays cannot be used inside `for` loops",
+        "It resets the array to zero"
+      ],
+      "answerIndex": 1,
+      "explanation": "`a[4]` is one slot past the end of a 4-element array (`0..3`). Use `i < 4`."
+    },
+    {
+      "id": "arr-q-3",
+      "question": "Can a single C array hold both `int` and `double` values in different slots?",
+      "options": [
+        "Yes, any type fits",
+        "No, all elements in an array share the same declared type",
+        "Only if it has fewer than 5 elements",
+        "Only with `<stdio.h>`"
+      ],
+      "answerIndex": 1,
+      "explanation": "An array stores a fixed-size sequence of elements of the exact same data type."
+    }
+  ]
+}

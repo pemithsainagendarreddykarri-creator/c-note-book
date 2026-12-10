@@ -1,0 +1,102 @@
+{
+  "id": "if-else",
+  "number": "05",
+  "title": "if-else",
+  "fullTitle": "Decision Making with if, else if, and else",
+  "status": "stub",
+  "summary": "Lesson outline: branching execution paths based on conditions and boolean expressions.",
+  "concepts": [
+    {
+      "heading": "Draft Outline — Conditional Branches",
+      "body": "An if statement runs its block only when the condition inside parentheses evaluates to non-zero (true). Chain multiple conditions with else if, and catch all remaining cases with else. Full chapter notes coming soon."
+    }
+  ],
+  "marginNotes": [
+    {
+      "label": "Brace Habit",
+      "text": "Always wrap if/else bodies in { } so adding a second line later never breaks logic."
+    }
+  ],
+  "examples": [
+    {
+      "id": "if-ex-1",
+      "figure": "Fig. 5.1",
+      "title": "Even or Odd Check",
+      "description": "Starter example using if / else with % 2.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 0;\n    scanf(\"%d\", &n);\n    if (n % 2 == 0) {\n        printf(\"%d is even\\n\", n);\n    } else {\n        printf(\"%d is odd\\n\", n);\n    }\n    return 0;\n}",
+      "stdin": "7",
+      "expectedOutput": "7 is odd"
+    },
+    {
+      "id": "if-ex-2",
+      "figure": "Fig. 5.2",
+      "title": "Grade Classifier (else if)",
+      "description": "Multi-branch check from highest threshold downward.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int marks = 82;\n    if (marks >= 90) {\n        printf(\"Grade A\\n\");\n    } else if (marks >= 75) {\n        printf(\"Grade B\\n\");\n    } else {\n        printf(\"Grade C\\n\");\n    }\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Grade B"
+    }
+  ],
+  "commonMistake": {
+    "title": "Unmatched Curly Brace in an if Block",
+    "note": "Forgetting the closing `}` of an `if` block causes GCC to complain at the end of the file.",
+    "brokenCode": "#include <stdio.h>\n\nint main(void) {\n    int x = 10;\n    if (x > 5) {\n        printf(\"Greater than 5\\n\");\n    return 0;\n}",
+    "stdin": "",
+    "hint": "Add the closing `}` for the `if` block before `return 0;`."
+  },
+  "practiceQuestions": [
+    {
+      "id": "if-pq-1",
+      "label": "Exercise 5.1",
+      "title": "Positive, Negative, or Zero",
+      "prompt": "Read an integer n and print whether it is Positive, Negative, or Zero using if / else if / else.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int n = 0;\n    scanf(\"%d\", &n);\n    // Write if / else if / else here\n    return 0;\n}",
+      "stdin": "-4",
+      "expectedOutput": "Negative",
+      "hint": "Check `n > 0`, then `n < 0`, otherwise `else`."
+    },
+    {
+      "id": "if-pq-2",
+      "label": "Exercise 5.2",
+      "title": "Pass or Retry",
+      "prompt": "Read marks (0-100). Print \"Pass\" if marks >= 40, otherwise print \"Retry\".",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int marks = 0;\n    scanf(\"%d\", &marks);\n    // Print Pass or Retry\n    return 0;\n}",
+      "stdin": "55",
+      "expectedOutput": "Pass",
+      "hint": "Use `if (marks >= 40)` with an `else` branch."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "if-q-1",
+      "question": "Which condition correctly checks if `age` is between 18 and 60 inclusive?",
+      "options": [
+        "18 <= age <= 60",
+        "age >= 18 && age <= 60",
+        "age >= 18 || age <= 60",
+        "age = 18 && 60"
+      ],
+      "answerIndex": 1,
+      "explanation": "In C, combine two comparisons using logical AND (`&&`), not chained `<=`."
+    },
+    {
+      "id": "if-q-2",
+      "question": "In C, what does `if (0)` evaluate to?",
+      "options": ["True", "False", "Compile error", "Infinite loop"],
+      "answerIndex": 1,
+      "explanation": "`0` means false in C, while any non-zero integer means true."
+    },
+    {
+      "id": "if-q-3",
+      "question": "Why should you wrap even a one-line `if` body in `{ }` braces?",
+      "options": [
+        "C refuses to compile without braces",
+        "It prevents bugs when adding another statement later",
+        "It speeds up execution",
+        "It automatically declares variables"
+      ],
+      "answerIndex": 1,
+      "explanation": "Without `{ }`, only the first line after `if` belongs to the branch, which easily causes logic bugs."
+    }
+  ]
+}

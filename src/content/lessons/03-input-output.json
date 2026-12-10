@@ -1,0 +1,136 @@
+{
+  "id": "input-output",
+  "number": "03",
+  "title": "Input/Output",
+  "fullTitle": "Formatted Input & Output (printf and scanf)",
+  "status": "complete",
+  "summary": "Read user input from Standard Input using scanf(&var) and format clean results with printf.",
+  "concepts": [
+    {
+      "heading": "Matching Format Specifiers",
+      "body": "Both printf and scanf rely on format specifiers starting with % so C knows how to interpret the bytes in memory: %d for int, %f for float, %lf for double (in scanf), and %c for char. Using the wrong specifier—such as %s for an int—can corrupt output or crash your program."
+    },
+    {
+      "heading": "Why scanf Needs the & Address Operator",
+      "body": "printf only needs the value inside a variable, so you pass x. scanf needs to change the variable in memory, so you must give it the variable's memory address using &x (read as 'address of x'). Forgetting & in scanf is one of the fastest ways to trigger a Segmentation Fault."
+    }
+  ],
+  "marginNotes": [
+    {
+      "label": "Red-Pen Alert",
+      "text": "scanf(\"%d\", &num); needs &num. Missing & often causes a Segmentation Fault at runtime!"
+    },
+    {
+      "label": "Testing stdin",
+      "text": "Type input values into the Standard Input box (separated by spaces or newlines) before clicking Run C."
+    }
+  ],
+  "examples": [
+    {
+      "id": "io-ex-1",
+      "figure": "Fig. 3.1",
+      "title": "Reading Two Integers with scanf",
+      "description": "Pass multiple values in Standard Input separated by a space or newline.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 0;\n    int b = 0;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"Sum of %d and %d is %d\\n\", a, b, a + b);\n    return 0;\n}",
+      "stdin": "12 30",
+      "expectedOutput": "Sum of 12 and 30 is 42"
+    },
+    {
+      "id": "io-ex-2",
+      "figure": "Fig. 3.2",
+      "title": "Formatting Decimals & Field Width",
+      "description": "Control decimal places with %.2f and align numbers with %5d.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    double price = 0.0;\n    int qty = 0;\n    scanf(\"%lf %d\", &price, &qty);\n    printf(\"Qty: %3d | Total: %.2f\\n\", qty, price * qty);\n    return 0;\n}",
+      "stdin": "19.5 4",
+      "expectedOutput": "Qty:   4 | Total: 78.00"
+    },
+    {
+      "id": "io-ex-3",
+      "figure": "Fig. 3.3",
+      "title": "Skipping Leading Whitespace for %c",
+      "description": "Put a space before %c in scanf(\" %c\", &ch) so leftover newlines are skipped.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int id = 0;\n    char section = 'A';\n    scanf(\"%d %c\", &id, &section);\n    printf(\"Student %d -> Section %c\\n\", id, section);\n    return 0;\n}",
+      "stdin": "104 B",
+      "expectedOutput": "Student 104 -> Section B"
+    }
+  ],
+  "commonMistake": {
+    "title": "Wrong Format Specifier & Missing & in scanf",
+    "note": "Here, printf uses %s for an integer (wrong specifier!), which crashes or warns. Load it into the editor, inspect the warning/crash, and replace %s with %d.",
+    "brokenCode": "#include <stdio.h>\n\nint main(void) {\n    int marks = 85;\n    printf(\"Marks: %s\\n\", marks);\n    return 0;\n}",
+    "stdin": "",
+    "hint": "Change %s on line 5 to %d because marks is an int."
+  },
+  "practiceQuestions": [
+    {
+      "id": "io-pq-1",
+      "label": "Exercise 3.1",
+      "title": "Read and Double an Integer",
+      "prompt": "Read one integer n from Standard Input (try 15) using scanf and print twice its value.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int n = 0;\n    // Read n with scanf and print 2 * n\n    return 0;\n}",
+      "stdin": "15",
+      "expectedOutput": "Double = 30",
+      "hint": "Remember `&n` inside `scanf(\"%d\", &n);`."
+    },
+    {
+      "id": "io-pq-2",
+      "label": "Exercise 3.2",
+      "title": "Average of Two Decimals",
+      "prompt": "Read two double values using %lf and print their average formatted to 2 decimal places.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    double x = 0.0, y = 0.0;\n    scanf(\"%lf %lf\", &x, &y);\n    // Print average using %.2f\n    return 0;\n}",
+      "stdin": "8.5 11.5",
+      "expectedOutput": "Average = 10.00",
+      "hint": "Compute `(x + y) / 2.0` and print it with `%.2f`."
+    },
+    {
+      "id": "io-pq-3",
+      "label": "Exercise 3.3",
+      "title": "Fix Missing & in scanf",
+      "prompt": "This code omits & in scanf, causing a crash. Add & before age and test with input 19.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int age = 0;\n    scanf(\"%d\", age);\n    printf(\"Age = %d\\n\", age);\n    return 0;\n}",
+      "stdin": "19",
+      "expectedOutput": "Age = 19",
+      "hint": "Change `scanf(\"%d\", age);` to `scanf(\"%d\", &age);`."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "io-q-1",
+      "question": "Why does `scanf(\"%d\", &x);` require the `&` symbol before `x`?",
+      "options": [
+        "To multiply x by 2",
+        "To pass the memory address of x so scanf can store the input there",
+        "To format output in hexadecimal",
+        "It is optional and only for style"
+      ],
+      "answerIndex": 1,
+      "explanation": "scanf needs the memory address (`&x`) to write the user's input directly into variable `x`."
+    },
+    {
+      "id": "io-q-2",
+      "question": "Which format specifier must you use with `scanf` to read a `double` variable?",
+      "options": ["%d", "%f", "%lf", "%c"],
+      "answerIndex": 2,
+      "explanation": "`scanf` uses `%lf` (long float) for `double`, whereas `%f` is for `float`."
+    },
+    {
+      "id": "io-q-3",
+      "question": "What happens if you write `printf(\"%s\", num);` where `num` is an `int`?",
+      "options": [
+        "C prints the integer normally",
+        "The compiler warns of a format mismatch and the program can crash",
+        "It converts num into binary",
+        "It skips the printf line"
+      ],
+      "answerIndex": 1,
+      "explanation": "`%s` expects a memory address (`char *`), so passing an `int` triggers a format warning and often causes a segmentation fault."
+    },
+    {
+      "id": "io-q-4",
+      "question": "How does `printf(\"%.2f\", 3.14159);` format the number?",
+      "options": ["3", "3.1", "3.14", "003.14"],
+      "answerIndex": 2,
+      "explanation": "`.2` tells `%f` to display exactly two digits after the decimal point."
+    }
+  ]
+}

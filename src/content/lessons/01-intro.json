@@ -1,0 +1,146 @@
+{
+  "id": "intro",
+  "number": "01",
+  "title": "Intro",
+  "fullTitle": "Introduction to C & Your First Program",
+  "status": "complete",
+  "summary": "Understand how a C file is structured, what #include and main() do, and how printf prints text.",
+  "concepts": [
+    {
+      "heading": "Why C Starts at main()",
+      "body": "Every runnable C program begins executing inside a function named main(). When you click Run C, the compiler (GCC) translates your human-readable C code into machine instructions. If anything breaks grammar rules—like a missing semicolon—GCC stops and points out the line."
+    },
+    {
+      "heading": "Anatomy of Hello, World!",
+      "body": "Line 1 brings in <stdio.h> (Standard Input/Output) so your program knows what printf means. Inside int main(void) { ... }, each statement ends with a semicolon (;), and return 0; tells the operating system that the program finished cleanly without errors."
+    }
+  ],
+  "marginNotes": [
+    {
+      "label": "Notebook Tip",
+      "text": "C is case-sensitive: printf works, while Printf or PRINTF causes an undeclared error."
+    },
+    {
+      "label": "Why \\n?",
+      "text": "The backslash-n (\\n) inside quotes prints a newline so the next output starts cleanly on a fresh line."
+    }
+  ],
+  "examples": [
+    {
+      "id": "intro-ex-1",
+      "figure": "Fig. 1.1",
+      "title": "Hello, World!",
+      "description": "The classic minimal C program using printf and return 0.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Hello, World!"
+    },
+    {
+      "id": "intro-ex-2",
+      "figure": "Fig. 1.2",
+      "title": "Printing Multiple Lines",
+      "description": "Use multiple printf calls or \\n escape sequences to format multi-line output.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Line 1: Welcome to C\\n\");\n    printf(\"Line 2: Semicolons end statements.\\n\");\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Line 1: Welcome to C\nLine 2: Semicolons end statements."
+    },
+    {
+      "id": "intro-ex-3",
+      "figure": "Fig. 1.3",
+      "title": "Comments & Escape Characters",
+      "description": "Comments (// or /* ... */) are ignored by the compiler and help explain your code.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    // Print a simple two-column table using \\t (tab)\n    printf(\"Item\\tScore\\n\");\n    printf(\"Lab 1\\t100\\n\");\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Item\tScore\nLab 1\t100"
+    }
+  ],
+  "commonMistake": {
+    "title": "Forgetting the Semicolon or Header",
+    "note": "Beginners often forget the semicolon after printf(...) or omit #include <stdio.h>. Load this broken code into the editor, run it to read the red-pen explanation, then add the missing ';' on line 4.",
+    "brokenCode": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Almost working!\\n\")\n    return 0;\n}",
+    "stdin": "",
+    "hint": "Add a semicolon ; at the end of line 4 right after the closing parenthesis."
+  },
+  "practiceQuestions": [
+    {
+      "id": "intro-pq-1",
+      "label": "Exercise 1.1",
+      "title": "Two-Line Student Card",
+      "prompt": "Print your name on the first line and \"First-Year C Lab\" on the second line using two printf statements.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    // Print two lines here\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Student: Aarav\nCourse: First-Year C Lab",
+      "hint": "End each printf string with \\n and put a semicolon ; after each line."
+    },
+    {
+      "id": "intro-pq-2",
+      "label": "Exercise 1.2",
+      "title": "Aligned Tabbed Schedule",
+      "prompt": "Use \\t (tab) and \\n (newline) inside printf to print a 2-row table showing Day and Topic.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Day\\tTopic\\n\");\n    // Add one more row below\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Day\tTopic\nMon\tIntro to C",
+      "hint": "Write printf(\"Mon\\tIntro to C\\n\"); before return 0;."
+    },
+    {
+      "id": "intro-pq-3",
+      "label": "Exercise 1.3",
+      "title": "Fix Missing Header",
+      "prompt": "This starter code is missing the standard I/O header. Add #include <stdio.h> at the top and print \"Ready!\".",
+      "starterCode": "int main(void) {\n    printf(\"Ready!\\n\");\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Ready!",
+      "hint": "Add #include <stdio.h> on line 1."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "intro-q-1",
+      "question": "Where does execution always begin in a standard C program?",
+      "options": [
+        "At #include <stdio.h>",
+        "Inside the main() function",
+        "At the first comment",
+        "At return 0;"
+      ],
+      "answerIndex": 1,
+      "explanation": "Every standalone C program starts executing from the first statement inside main()."
+    },
+    {
+      "id": "intro-q-2",
+      "question": "Why do we write #include <stdio.h> at the top of a C file?",
+      "options": [
+        "To make the program run faster",
+        "To declare library functions like printf and scanf",
+        "To automatically add semicolons",
+        "To clear the terminal screen"
+      ],
+      "answerIndex": 1,
+      "explanation": "<stdio.h> contains the declarations for Standard Input/Output functions such as printf and scanf."
+    },
+    {
+      "id": "intro-q-3",
+      "question": "What does \\n do inside printf(\"Hi\\n\");?",
+      "options": [
+        "Prints the letter n",
+        "Ends the program immediately",
+        "Moves the cursor to a new line",
+        "Creates a tab space"
+      ],
+      "answerIndex": 2,
+      "explanation": "\\n is the newline escape sequence, moving subsequent output to the next line."
+    },
+    {
+      "id": "intro-q-4",
+      "question": "Which symbol must terminate every simple statement in C?",
+      "options": [
+        "Colon (:)",
+        "Period (.)",
+        "Comma (,)",
+        "Semicolon (;)"
+      ],
+      "answerIndex": 3,
+      "explanation": "C uses a semicolon (;) to mark the end of statements and declarations."
+    }
+  ]
+}

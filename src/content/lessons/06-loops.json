@@ -1,0 +1,102 @@
+{
+  "id": "loops",
+  "number": "06",
+  "title": "Loops",
+  "fullTitle": "Repeating Work with for and while Loops",
+  "status": "stub",
+  "summary": "Lesson outline: count-controlled for loops, condition-controlled while loops, and avoiding infinite loops.",
+  "concepts": [
+    {
+      "heading": "Draft Outline — for and while",
+      "body": "A for loop groups initialization, condition, and update in one header: for (int i = 1; i <= 5; i++). A while loop repeats as long as its condition stays true. Always ensure the loop variable moves toward stopping so you do not trigger an infinite loop. Full lesson text coming soon."
+    }
+  ],
+  "marginNotes": [
+    {
+      "label": "Infinite Loop Check",
+      "text": "If a while loop forgets i++, the sandbox stops after 2 seconds with Time Limit Exceeded."
+    }
+  ],
+  "examples": [
+    {
+      "id": "loop-ex-1",
+      "figure": "Fig. 6.1",
+      "title": "Counting 1 to 5 with for",
+      "description": "Starter for-loop printing numbers on one line.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 1; i <= 5; i++) {\n        printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "1 2 3 4 5 "
+    },
+    {
+      "id": "loop-ex-2",
+      "figure": "Fig. 6.2",
+      "title": "Sum with while Loop",
+      "description": "Accumulating a running total from 1 to n.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int i = 1, sum = 0;\n    while (i <= 4) {\n        sum += i;\n        i++;\n    }\n    printf(\"Sum = %d\\n\", sum);\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Sum = 10"
+    }
+  ],
+  "commonMistake": {
+    "title": "Forgetting to Update the Loop Counter (Infinite Loop)",
+    "note": "Running this code triggers a 2-second timeout because `i` stays 1 forever. Add `i++;` inside the loop to fix it.",
+    "brokenCode": "#include <stdio.h>\n\nint main(void) {\n    int i = 1;\n    while (i <= 3) {\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}",
+    "stdin": "",
+    "hint": "Add `i++;` after `printf(...)` inside the while block."
+  },
+  "practiceQuestions": [
+    {
+      "id": "loop-pq-1",
+      "label": "Exercise 6.1",
+      "title": "Even Numbers from 2 to 10",
+      "prompt": "Use a for loop to print even numbers 2, 4, 6, 8, 10 separated by spaces.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    // Loop from 2 to 10 stepping by 2\n    printf(\"\\n\");\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "2 4 6 8 10",
+      "hint": "Use `for (int i = 2; i <= 10; i += 2)`."
+    },
+    {
+      "id": "loop-pq-2",
+      "label": "Exercise 6.2",
+      "title": "Multiplication Table of N",
+      "prompt": "Read n from Standard Input (e.g. 5) and print n x 1 through n x 5.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int n = 0;\n    scanf(\"%d\", &n);\n    // Print 1..5 multiples of n\n    return 0;\n}",
+      "stdin": "5",
+      "expectedOutput": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25",
+      "hint": "Inside `for (int i = 1; i <= 5; i++)`, print `n, i, n * i`."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "loop-q-1",
+      "question": "How many times does `for (int i = 0; i < 5; i++)` run?",
+      "options": ["4 times", "5 times", "6 times", "Infinite times"],
+      "answerIndex": 1,
+      "explanation": "`i` takes the values 0, 1, 2, 3, and 4—a total of 5 iterations."
+    },
+    {
+      "id": "loop-q-2",
+      "question": "What causes an infinite `while` loop?",
+      "options": [
+        "Using `break;` inside the loop",
+        "The loop condition never becomes false",
+        "Declaring a counter before the loop",
+        "Using `printf` inside the loop"
+      ],
+      "answerIndex": 1,
+      "explanation": "If the condition stays true forever (for example, forgetting `i++`), the loop never stops."
+    },
+    {
+      "id": "loop-q-3",
+      "question": "What does `continue;` do inside a loop?",
+      "options": [
+        "Exits the entire loop immediately",
+        "Restarts `main()` from line 1",
+        "Skips the rest of the current iteration and jumps to the next check",
+        "Ends the program with return 0"
+      ],
+      "answerIndex": 2,
+      "explanation": "`continue` jumps straight to the next iteration, whereas `break` exits the loop."
+    }
+  ]
+}

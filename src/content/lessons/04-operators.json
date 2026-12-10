@@ -1,0 +1,92 @@
+{
+  "id": "operators",
+  "number": "04",
+  "title": "Operators",
+  "fullTitle": "Arithmetic, Relational & Logical Operators",
+  "status": "stub",
+  "summary": "Lesson outline: arithmetic (+ - * / %), integer division, comparisons (== != < >), and logical && || !.",
+  "concepts": [
+    {
+      "heading": "Draft Outline — Arithmetic & Integer Division",
+      "body": "In C, dividing two integers like 5 / 2 produces 2 (the fractional part is discarded), whereas 5.0 / 2.0 produces 2.5. The modulo operator (%) gives the remainder (5 % 2 == 1). Full prose and practice notes will be expanded in the next content update."
+    }
+  ],
+  "marginNotes": [
+    {
+      "label": "Assignment vs Equal",
+      "text": "= assigns a value (x = 5), while == checks equality (x == 5)."
+    }
+  ],
+  "examples": [
+    {
+      "id": "op-ex-1",
+      "figure": "Fig. 4.1",
+      "title": "Integer Division vs Remainder (%)",
+      "description": "Starter example showing / and % on integers.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 17, b = 5;\n    printf(\"17 / 5 = %d\\n\", a / b);\n    printf(\"17 %% 5 = %d\\n\", a % b);\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "17 / 5 = 3\n17 % 5 = 2"
+    },
+    {
+      "id": "op-ex-2",
+      "figure": "Fig. 4.2",
+      "title": "Floating-Point Cast",
+      "description": "Convert one operand with (double) to keep decimal precision.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int total = 7, count = 2;\n    double avg = (double)total / count;\n    printf(\"Average = %.2f\\n\", avg);\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "Average = 3.50"
+    }
+  ],
+  "commonMistake": {
+    "title": "Missing Semicolon in Operator Expression",
+    "note": "Check every arithmetic line for a trailing semicolon before running.",
+    "brokenCode": "#include <stdio.h>\n\nint main(void) {\n    int rem = 10 % 3\n    printf(\"Remainder: %d\\n\", rem);\n    return 0;\n}",
+    "stdin": "",
+    "hint": "Add `;` at the end of line 4."
+  },
+  "practiceQuestions": [
+    {
+      "id": "op-pq-1",
+      "label": "Exercise 4.1",
+      "title": "Minutes to Hours & Minutes",
+      "prompt": "Given totalMinutes = 135, use / and % to print the equivalent hours and remaining minutes.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int totalMinutes = 135;\n    // Compute hours and minutes\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "2 hours 15 mins",
+      "hint": "Use `totalMinutes / 60` for hours and `totalMinutes % 60` for remaining minutes."
+    },
+    {
+      "id": "op-pq-2",
+      "label": "Exercise 4.2",
+      "title": "Exact Percentage Calculation",
+      "prompt": "Compute percentage for scored = 37 out of total = 50 without losing decimals using (double).",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int scored = 37, total = 50;\n    // Compute pct with (double)\n    return 0;\n}",
+      "stdin": "",
+      "expectedOutput": "74.0%",
+      "hint": "Write `double pct = ((double)scored / total) * 100.0;`."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "op-q-1",
+      "question": "What is the value of `9 / 2` in C when both 9 and 2 are integers?",
+      "options": ["4.5", "4", "5", "1"],
+      "answerIndex": 1,
+      "explanation": "Integer division truncates the fractional part, so `9 / 2` evaluates to `4`."
+    },
+    {
+      "id": "op-q-2",
+      "question": "What does the modulo operator `%` return in `14 % 4`?",
+      "options": ["3", "2", "3.5", "0"],
+      "answerIndex": 1,
+      "explanation": "14 divided by 4 is 3 with a remainder of 2, so `14 % 4` is `2`."
+    },
+    {
+      "id": "op-q-3",
+      "question": "Which operator checks whether two values are equal?",
+      "options": ["=", "==", ":=", "!="],
+      "answerIndex": 1,
+      "explanation": "`==` compares two values for equality, while single `=` assigns a value."
+    }
+  ]
+}
