@@ -146,3 +146,6 @@ vercel --prod
 1. Wrap `api/execute.js` in a Netlify Function at `netlify/functions/execute.js` (translating `event.httpMethod`, `event.body`, and `event.headers` to return `{ statusCode, headers, body }`), and add a `netlify.toml` redirect from `/api/execute` to `/.netlify/functions/execute`.
 2. Connect the repository in Netlify with build command `npm run build` and publish directory `dist`.
 3. Add the same `JUDGE0_*` environment variables in Netlify Site Settings.
+
+### Option C: Static Hosting on GitHub Pages
+Because GitHub Pages serves static files without Node serverless routes, build with your repository base path (`VITE_BASE_PATH=/c-note-book/`), optionally point `VITE_EXECUTE_URL` to a Vercel-hosted `/api/execute` endpoint (or set `VITE_PUBLIC_JUDGE0_FALLBACK=true` for the keyless `ce.judge0.com` sandbox), and publish `dist/` to the `gh-pages` branch.
